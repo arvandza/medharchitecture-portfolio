@@ -1,0 +1,420 @@
+/* ==========================================================================
+   MedhArch responsive adjustments
+   --------------------------------------------------------------------------
+   This file is loaded last in <head> on every page so the rules below
+   override the shared layout defaults for small screens.
+   Everything is wrapped in media queries – desktop layout is untouched.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Global: no sideways scrolling
+   The off-canvas menu, marquees and some Elementor rows are wider than the
+   viewport. On desktop Chromium this produced a horizontal scrollbar on
+   Home 01 / Home 03, and on mobile it made pages feel draggable sideways.
+   -------------------------------------------------------------------------- */
+html,
+body {
+    overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+
+    html,
+    body {
+        overflow-x: hidden;
+    }
+}
+
+body {
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 767px) {
+
+    /* Long unbreakable words (titles, links) must never push the layout wider */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .medh-layout-heading-title,
+    .rr-el-title {
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    /* ----------------------------------------------------------------------
+       2. Mobile header: compact height + 44px touch targets
+       The header took 96-97px on phones (logo margins + 15px paddings).
+       ---------------------------------------------------------------------- */
+    .header__main {
+        padding: 10px 0;
+    }
+
+    .header__logo {
+        margin: 6px 0;
+    }
+
+    .header-1 .header__logo img,
+    .header-2 .header__logo img,
+    .header-3 .header__logo img,
+    .header-4 .header__logo img,
+    .header-5 .header__logo img {
+        max-width: 104px;
+        height: auto;
+    }
+
+    /* Search icon: enlarge the tappable area without moving the icon */
+    .search-open-btn {
+        padding: 9px;
+        margin: -9px;
+    }
+
+    /* Hamburger: whole toggle is at least 44x44 */
+    .header__action .sidebar__toggle,
+    .header__hamburger .sidebar__toggle {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Off-canvas close button */
+    .offcanvas-close-icon {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Off-canvas bottom safe area (iPhone home indicator) */
+    .offcanvas__wrapper {
+        padding-bottom: calc(25px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .offcanvas__area {
+        max-width: 100%;
+    }
+
+    /* ----------------------------------------------------------------------
+       3. Search popup on phones
+       Bug: with 70px side padding the 24px placeholder "Type here to search..."
+       was clipped ("Type here to sear") and the submit icon overlapped it.
+       ---------------------------------------------------------------------- */
+    .search__popup {
+        padding: 22px 0 30px;
+        height: auto;
+        min-height: 46%;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .search__top {
+        margin-bottom: 26px;
+    }
+
+    .search__logo img {
+        max-width: 130px;
+        height: auto;
+    }
+
+    .search__close-btn {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .search__input {
+        height: 54px;
+    }
+
+    .search__input input {
+        font-size: 17px;
+        padding-right: 40px;
+    }
+
+    .search__input input::-webkit-input-placeholder {
+        font-size: 17px;
+    }
+
+    .search__input input::-moz-placeholder {
+        font-size: 17px;
+    }
+
+    .search__input input:-ms-input-placeholder {
+        font-size: 17px;
+    }
+
+    .search__input input::placeholder {
+        font-size: 17px;
+    }
+
+    .search__input button {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ----------------------------------------------------------------------
+       4. Back-to-top button
+       It was a 60px circle at right:30/bottom:20 and covered headings, pricing
+       cards and the copyright links on every homepage. Make it smaller and
+       give the copyright bar room underneath so nothing is hidden.
+       ---------------------------------------------------------------------- */
+    #scroll-percentage {
+        width: 44px;
+        height: 44px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 99;
+    }
+
+    #scroll-percentage-value {
+        font-size: 12px;
+        line-height: 1;
+    }
+
+    #scroll-percentage-value i {
+        font-size: 14px;
+    }
+
+    .footer__bottom,
+    .footer-2__bottom,
+    .footer-3__bottom,
+    .footer-5__bottom {
+        padding-bottom: 64px;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .header-1 .header__logo img,
+    .header-2 .header__logo img,
+    .header-3 .header__logo img,
+    .header-4 .header__logo img,
+    .header-5 .header__logo img {
+        max-width: 98px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. Home 01 – hero social rail
+   Below 450px the theme turns the social list into a vertical column
+   (4 rows, ~212px tall) sitting on top of the hero image. Lay it out as a
+   compact horizontal strip instead (still 4 equal slots, wraps on 320px).
+   -------------------------------------------------------------------------- */
+@media (max-width: 450px) {
+    .banner__socail-media {
+        bottom: 250px;
+        left: 0;
+        right: auto;
+        padding: 10px 16px;
+        max-width: 100%;
+    }
+
+    .banner__socail-media ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+    }
+
+    .banner__socail-media ul li a {
+        font-size: 12px;
+        line-height: 20px;
+        letter-spacing: 0.03em;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. Home 02 – footer CTA
+   Title and "Read More" were squeezed into two 50% columns (col-6) and the
+   row's negative margins pushed it outside the footer. Stack them and keep
+   the row inside the viewport.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .footer-2__top {
+        padding: 48px 15px 56px;
+    }
+
+    .footer-2__top .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .footer-2__top .row>[class*="col-"] {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .footer-2-cta__content-title {
+        font-size: 28px;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    .footer-2__widget-btn {
+        margin-bottom: 0;
+        text-align: center;
+    }
+
+    .footer-2__widget-btn .rr-btn {
+        padding: 13px 28px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Home 03 – work process tab content
+   Bootstrap .row inside the tab content overflowed the container by 15px
+   on each side (no outer column padding).
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .our-work-precess-2__content>.row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .our-work-precess-2__content>.row>[class*="col-"] {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. Home 04 – hero thumbnail slider
+   The theme places slides 3 & 4 (nth-child 3 and 4) on the exact same
+   "left: 37.5%" at <=575px (and "49.5%" on tablet), so two thumbnails were
+   stacked on top of each other and one slide was invisible. Give the four
+   preview slides their own evenly distributed slots.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+
+    .banner-4__item:nth-child(n+2) {
+        top: 86%;
+        width: 19vw;
+        height: 19vw;
+        min-width: 56px;
+        min-height: 56px;
+        max-width: 80px;
+        max-height: 80px;
+    }
+
+    .banner-4__item:nth-child(2) {
+        left: 4%;
+    }
+
+    .banner-4__item:nth-child(3) {
+        left: 26%;
+    }
+
+    .banner-4__item:nth-child(4) {
+        left: 48%;
+    }
+
+    .banner-4__item:nth-child(5) {
+        left: 70%;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .banner-4__item:nth-child(n+2) {
+        top: 66%;
+        width: 14vw;
+        height: 14vw;
+    }
+
+    .banner-4__item:nth-child(2) {
+        left: 30%;
+    }
+
+    .banner-4__item:nth-child(3) {
+        left: 47%;
+    }
+
+    .banner-4__item:nth-child(4) {
+        left: 64%;
+    }
+
+    .banner-4__item:nth-child(5) {
+        left: 81%;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .banner-4__item:nth-child(n+2) {
+        width: 12vw;
+        height: 12vw;
+    }
+
+    .banner-4__item:nth-child(2) {
+        left: 30%;
+    }
+
+    .banner-4__item:nth-child(3) {
+        left: 46%;
+    }
+
+    .banner-4__item:nth-child(4) {
+        left: 62%;
+    }
+
+    .banner-4__item:nth-child(5) {
+        left: 78%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   9. Home 04 – pricing toggle alignment
+   The switch track was 76px wide inside a 70px wrapper, so "Yearly" sat
+   outside the toggle box on small screens.
+   -------------------------------------------------------------------------- */
+@media (max-width: 575px) {
+    .pricing-4__toggle {
+        width: 76px;
+        height: 36px;
+        flex: 0 0 76px;
+    }
+
+    .pricing-4__toggler {
+        margin: 0 10px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   10. Very small phones (<= 360px)
+   Slightly tighter hero/content spacing so nothing feels cramped while the
+   layout stays single-column and usable.
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+
+    .header-1 .header__logo img,
+    .header-2 .header__logo img,
+    .header-3 .header__logo img,
+    .header-4 .header__logo img,
+    .header-5 .header__logo img {
+        max-width: 92px;
+    }
+
+    .banner__socail-media {
+        padding: 8px 12px;
+    }
+
+    .banner__socail-media ul {
+        gap: 4px 12px;
+    }
+
+    .banner__socail-media ul li a {
+        font-size: 11px;
+    }
+}

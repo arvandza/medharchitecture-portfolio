@@ -1,0 +1,551 @@
+---
+import MedhIcon from '../components/MedhIcon.astro';
+import { director, email, navigation, offices, phone, processSteps, projects, services, team, teamSocialPlatforms, whatsapp } from '../content/medh';
+
+const assets = '/assets/medh/';
+const theme = '/assets/theme/';
+const layout = '/assets/layout/';
+const serviceIcons = ['icon.png', 'Vector.png', 'Group-1.png', 'Vector-1.png', 'icon-1.png', 'icon-2.png', 'icon.png'];
+const footerContacts = [
+  { label: 'Nomor Telepon', text: phone, href: whatsapp, icon: 'call.svg' },
+  { label: 'Email', text: email, href: `mailto:${email}`, icon: 'mail.svg' },
+  ...offices.map(({ city, address, map }) => ({ label: city, text: address, href: map, icon: 'map.svg' })),
+];
+
+const logo = '/assets/medh/logo.png';
+const socialIcons = [
+  { name: 'Twitter', icon: 'fa-twitter' },
+  { name: 'Instagram', icon: 'fa-instagram' },
+  { name: 'Facebook', icon: 'fa-facebook-f' },
+  { name: 'LinkedIn', icon: 'fa-linkedin-in' },
+];
+
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(offices[0].address)}&z=15&output=embed`;
+const cards = [
+  ...offices.map(({ city, address, map }) => ({
+    title: `Kantor ${city}`, icon: 'Vector-4.png', href: map, text: address,
+  })),
+  { title: 'Email', icon: 'icon-5.png', href: `mailto:${email}`, text: email },
+  { title: 'WhatsApp', icon: 'Vector-5.png', href: whatsapp, text: phone },
+];
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MedhArchitecture menyediakan jasa perencanaan arsitektur, teknik, perizinan, dan konstruksi di Bojonegoro dan Kota Batu." />
+    <title>MedhArchitecture | Construction, Architecture &amp; Design</title>
+    <link rel="icon" type="image/png" href={`${assets}favicon.png`} />
+    <link rel="stylesheet" href={`${theme}css/bootstrap.min.css`} />
+    <link rel="stylesheet" href={`${theme}css/animate.min.css`} />
+    <link rel="stylesheet" href={`${theme}css/font-awesome-pro.css`} />
+    <link rel="stylesheet" href={`${theme}css/spacing.css`} />
+    <link rel="stylesheet" href={`${theme}css/swiper.min.css`} />
+    <link rel="stylesheet" href={`${theme}css/medharch-core.css`} />
+    <link rel="stylesheet" href={`${layout}base.css`} />
+    <link rel="stylesheet" href={`${layout}tokens.css`} />
+    <link rel="stylesheet" href={`${layout}contact.css`} />
+    <link rel="stylesheet" href={`${layout}image-box.css`} />
+    <link rel="stylesheet" href={`${layout}icon-list.css`} />
+    <link rel="stylesheet" href="/assets/fonts/google/gf-85c5c2b0d1.css" />
+    <link rel="stylesheet" href="/assets/fonts/google/gf-ec7864c0ce.css" />
+    <link rel="stylesheet" href="/assets/fonts/google/gf-9d0e937004.css" />
+    <link rel="stylesheet" href="/assets/fonts/google/gf-32e2e12d9c.css" />
+    <link rel="stylesheet" href={`${theme}css/medharch-custom.css`} />
+    <link rel="stylesheet" href={`${assets}home.css`} />
+  </head>
+  <body id="home" class="landing-full-width landing-theme">
+    <a class="visually-hidden-focusable" href="#main">Lewati ke konten</a>
+    <header>
+      <div id="header-sticky" class="header__area header-3">
+        <div class="header__top d-none d-xl-block">
+          <div class="container">
+            <div class="row g-24">
+              <div class="col-xxl-6 col-8">
+                <div class="last_no_bullet">
+                  <ul class="header__top-menu d-flex">
+                    <li class="medh-top-locations">
+                      <MedhIcon name="map" size={16} />
+                      <a href={offices[0].map}>Bojonegoro</a>
+                      <span aria-hidden="true">|</span>
+                      <a href={offices[1].map}>Batu</a>
+                    </li>
+                    <li><a href={`mailto:${email}`}><MedhIcon name="email" size={16} />{email}</a></li>
+                    <li><a href={whatsapp}><MedhIcon name="phone" size={16} />{phone}</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-xxl-6 col-4">
+                <div class="header__top-wrapper d-flex justify-content-end align-items-center">
+                  <ul class="header__top-socail medh-top-social mb-0" aria-label="Media sosial">
+                    {socialIcons.map(({ name, icon }) => <li><i class={`fa-brands ${icon}`} role="img" aria-label={name}></i></li>)}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="header-main-bg">
+          <div class="container">
+            <div class="mega__menu-wrapper p-relative">
+              <div class="header__main">
+                <div class="header__logo"><a class="standard-logo" href="#home"><img src={logo} alt="MedhArchitecture" width="640" height="133" /></a></div>
+                <div class="mean__menu-wrapper d-none d-xl-block">
+                  <div class="main-menu main-menu-3">
+                    <nav aria-label="Navigasi utama">
+                      <ul>{navigation.map(({ title, href }) => <li class="menu-item nav-item"><a class="nav-links" href={href}>{title}</a></li>)}</ul>
+                    </nav>
+                  </div>
+                </div>
+                <div class="header__right">
+                  <div class="header__action d-flex align-items-center">
+                    <div class="rr-header-contact-btn align-items-center d-none d-sm-flex">
+                      <a href={whatsapp} class="rr-btn__header">
+                        <span class="btn-wrap">
+                          <span class="text-one">Hubungi Kami <MedhIcon name="arrow" size={13} /></span>
+                          <span class="text-two" aria-hidden="true">Hubungi Kami <MedhIcon name="arrow" size={13} /></span>
+                        </span>
+                      </a>
+                    </div>
+                    <div class="header__hamburger ml-30 d-xl-none">
+                      <div class="sidebar__toggle">
+                        <button type="button" class="bar-icon" aria-label="Buka menu" aria-controls="medh-menu" aria-expanded="false">
+                          <span></span><span></span><span></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <dialog id="medh-menu" class="offcanvas__area info-open" aria-label="Menu utama">
+      <div class="offcanvas__wrapper">
+        <div class="offcanvas__content">
+          <form method="dialog" class="offcanvas__top d-flex justify-content-between align-items-center">
+            <div class="offcanvas__logo"><a href="#home"><img src={logo} alt="MedhArchitecture" width="640" height="133" /></a></div>
+            <div class="offcanvas__close">
+              <button class="offcanvas-close-icon animation--flip" aria-label="Tutup menu" autofocus>
+                <span class="offcanvas-m-lines">
+                  <span class="offcanvas-m-line line--1"></span><span class="offcanvas-m-line line--2"></span><span class="offcanvas-m-line line--3"></span>
+                </span>
+              </button>
+            </div>
+          </form>
+          <div class="mobile-menu fix mean-container">
+            <nav class="mean-nav" aria-label="Navigasi seluler">
+              <ul>{navigation.map(({ title, href }) => <li><a href={href}>{title}</a></li>)}</ul>
+            </nav>
+          </div>
+          <div class="offcanvas__btn">
+            <div class="header__btn-wrap">
+              <a href={whatsapp} class="rr-btn__header">
+                <span class="btn-wrap"><span class="text-one">Hubungi Kami</span><span class="text-two" aria-hidden="true">Hubungi Kami</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      const header = document.querySelector('#header-sticky');
+      if (header) {
+        const updateStickyHeader = () => header.classList.toggle('rr-sticky', window.scrollY > 10);
+        window.addEventListener('scroll', updateStickyHeader, { passive: true });
+        updateStickyHeader();
+      }
+
+      const toggle = document.querySelector<HTMLButtonElement>('[aria-controls="medh-menu"]');
+      const menu = document.querySelector<HTMLDialogElement>('#medh-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+          menu.showModal();
+          toggle.setAttribute('aria-expanded', 'true');
+        });
+        menu.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+        menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
+        menu.addEventListener('click', (event) => {
+          if (event.target === menu) menu.close();
+        });
+        matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
+          if (event.matches && menu.open) menu.close();
+        });
+      }
+    </script>
+    <main id="main">
+      <section class="banner-3 banner-3__space rr-el-section" aria-labelledby="hero-title">
+        <div class="container">
+          {[1, 2].map((number) => (
+            <div class={`banner-3__shape-${number}`} aria-hidden="true">
+              <img class="img-1" src={`${theme}imgs/banner-3/big-shape.png`} alt="" />
+              <img class="img-2" src={`${theme}imgs/banner-3/small-shape.png`} alt="" />
+            </div>
+          ))}
+          <div class="row">
+            <div class="col-xl-6">
+              <div class="banner-3__content">
+                <span class="subtitle rr-el-sub-title">Welcome to</span>
+                <h1 id="hero-title" class="rr-el-title">
+                  <img class="hero-medh-logo" src={`${assets}logo.png`} width="640" height="133" alt="MedhArchitecture" />
+                </h1>
+                <div class="banner-3__btn-box">
+                  <a href="#tentang-kami" class="rr-btn rr-el-btn">
+                    <span class="btn-wrap">
+                      <span class="text-one">Jelajahi Sekarang <MedhIcon name="arrow" size={13} /></span>
+                      <span class="text-two" aria-hidden="true">Jelajahi Sekarang <MedhIcon name="arrow" size={13} /></span>
+                    </span>
+                  </a>
+                  <div class="banner-3__btn-box__wrapper">
+                    <div class="icon rr-el-call"><MedhIcon name="phone" size={16} /></div>
+                    <a class="rr-el-number" href={whatsapp}>{phone}</a>
+                  </div>
+                </div>
+                <div class="banner-3__shape-3" aria-hidden="true">
+                  <img class="img-1" src={`${theme}imgs/banner-3/big-shape.png`} alt="" />
+                  <img class="img-2" src={`${theme}imgs/banner-3/small-shape.png`} alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-6">
+              <div class="banner-3__media">
+                <div class="banner-3__media__shape">
+                  <div class="img-2"><img src={`${assets}hero-shape.png`} width="8744" height="950" alt="" /></div>
+                  <div class="img"><img src={`${assets}hero.webp`} alt="Visualisasi arsitektur dari portofolio MedhArchitecture" width="1018" height="1280" fetchpriority="high" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tentang-kami" class="about-us-3 section-space rr-el-section" aria-labelledby="about-title">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-6">
+              <div class="about-us-3__media">
+                <div class="row">
+                  <div class="col-sm-6 col-12">
+                    <div class="about-us-3__thumb">
+                      <div class="about-us-3__thumb-box" aria-hidden="true">
+                        <img class="image-1" src={`${assets}favicon.png`} width="24" height="27" alt="" loading="lazy" />
+                        <svg class="image-2" width="110" height="110" viewBox="0 0 110 110">
+                          <path id="medh-about-type" d="M55 55m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0" fill="none" />
+                          <text fill="currentColor" font-size="9" letter-spacing=".7"><textPath href="#medh-about-type">MEDHARCHITECTURE • CONSTRUCTION • DESIGN •</textPath></text>
+                        </svg>
+                      </div>
+                      <img class="image-3" src={`${assets}kost-tulusrejo.webp`} alt="Visualisasi Rumah Kost Tulusrejo, Malang" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="col-sm-6 col-12">
+                    <img class="image-4" src={`${assets}about.webp`} alt="Visualisasi proyek MedhArchitecture" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-6">
+              <div class="about-us-3__content mt-80">
+                <div class="section-2__title-wrapper mb-25">
+                  <span class="section-2__subtitle mb-10 rr-el-sub-title"><img src={`${theme}imgs/update/section-title/left-shape.svg`} alt="" />Tentang Kami</span>
+                  <h2 id="about-title" class="section-2__title text-capitalize rr-el-title">MedhArchitecture</h2>
+                </div>
+                <p class="rr-el-desc">
+                  CV Medha Architecture Indonesia adalah badan usaha resmi yang terdaftar di Pemerintah Indonesia dan merupakan anggota Perkumpulan Jasa Konsultan Indonesia (PERKONINDO).
+                  <br /><br />
+                  Tim kami terdiri dari profesional bersertifikasi SKK LPJK, mencakup arsitek, insinyur struktur, insinyur pengairan, serta insinyur mekanikal dan elektrikal. Kami menjunjung tinggi tanggung jawab, objektivitas, dan profesionalisme serta mengutamakan kepentingan jangka panjang klien.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="layanan" class="what-we-do section-space__bottom" aria-labelledby="service-title">
+        <div class="container">
+          <div class="section__title-wrapper text-center mb-45 mb-xs-40 rr-el-section">
+            <span class="section__subtitle justify-content-center rr-el-sub-title">Layanan</span>
+            <h2 id="service-title" class="section__title mb-25 rr-el-title">Kami Menyediakan Layanan</h2>
+          </div>
+          <div class="what-we-do__wrapper ele-section">
+            <div class="what-we-do__bg"><img src={`${theme}imgs/what-we-do/shape.png`} alt="" loading="lazy" /></div>
+            <div class="row">
+              {services.map(({ title, description }, index) => {
+                const href = `${whatsapp}?text=${encodeURIComponent(`Halo MedhArchitecture, saya ingin berdiskusi tentang ${title}.`)}`;
+                return (
+                  <div class={`col-xl-4 col-lg-6 col-md-6 col-12 has--border has--border-${index + 1}`}>
+                    <div class:list={['what-we-do__item services-box', index < 3 ? 'has--padding-pb' : 'has--padding']}>
+                      <div class="what-we-do__item-icon"><span><img src={`/assets/medh/icons/${serviceIcons[index]}`} alt="" loading="lazy" /></span></div>
+                      <div class="text">
+                        <h6 class="what-we-do__item-title rr-el-re-Title"><a href={href}>{title}</a></h6>
+                        <p class="what-we-do__item-desc rr-el-re-dec">{description}</p>
+                        <a href={href} class="what-we-do__item-arrow rr-el-btn" aria-label={`Konsultasi ${title}`}>Konsultasi <MedhIcon name="arrow" size={12} /></a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="alur-pengerjaan" class="working-process rr-el-section" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section__title-wrapper text-center mb-50">
+            <span class="section__subtitle rr-el-sub-title">Proses Pengerjaan</span>
+            <h2 id="process-title" class="section__title rr-el-title">Alur Pengerjaan</h2>
+          </div>
+          <ol class="working-process__wrapper">
+            {processSteps.map(({ title, description }, index) => (
+              <li class="working-process__item">
+                <div class="working-process__icon">
+                  <span><img src={`${assets}process-${index + 1}.svg`} width="65" height="65" alt="" loading="lazy" /></span>
+                  <span class="number rr-rp-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div class="working-process__text text-center">
+                  <h6 class="rr-rp-title">{title}</h6>
+                  <p class="mb-0 rr-rp-desc">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="portofolio" class="recent-project section-space rr-el-section" aria-labelledby="project-title">
+        <div class="container">
+          <div class="row mb-60 mb-md-100 mb-sm-100 mb-xs-80 justify-content-center align-items-center">
+            <div class="col-lg-6">
+              <div class="section__title-wrapper mb-20">
+                <span class="section__subtitle rr-el-sub-title">Portofolio</span>
+                <h2 id="project-title" class="section__title rr-el-title">Proyek Pilihan</h2>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="recent-project__slider__arrow d-flex justify-content-lg-end justify-content-start">
+                <button type="button" class="recent-project__slider__arrow-prev d-flex align-items-center justify-content-center" aria-label="Proyek sebelumnya" aria-controls="project-list">
+                  <svg width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M9 1L1 9L9 17" stroke="#080A0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+                <button type="button" class="recent-project__slider__arrow-next d-flex align-items-center justify-content-center" aria-label="Proyek berikutnya" aria-controls="project-list">
+                  <svg width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M1 1L9 9L1 17" stroke="#080A0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="swiper recent-project__active">
+            <div id="project-list" class="swiper-wrapper">
+              {projects.map(({ title, image }) => (
+                <div class="swiper-slide">
+                  <article class="recent-project__item">
+                    <div class="recent-project__media">
+                      <img src={`${assets}${image}`} alt="" loading="lazy" decoding="async" />
+                      <a href={`${assets}${image}`} class="recent-project__arrow rr-el-icon" aria-label={`Lihat gambar ${title}`}>
+                        <svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true">
+                          <path d="M1.51 18.53 20.28 2.01M12.12.98l8.96.03-.03 8.96" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </a>
+                    </div>
+                    <div class="recent-project__text">
+                      <h6 class="rr-rp-title">{title}</h6>
+                      <a href={`${assets}${image}`} class="rr-el-btn" aria-label={`Lihat gambar ${title}`}>Lihat Proyek <MedhIcon name="arrow" size={12} /></a>
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tim" class="our-team section-space rr-el-section" aria-labelledby="team-title">
+        <div class="container">
+          <div class="section__title-wrapper text-center mb-55 mb-xs-40">
+            <span class="section__subtitle justify-content-center rr-el-sub-title">Manajemen Tim</span>
+            <h2 id="team-title" class="section__title rr-el-title">Kenali Tim Kami</h2>
+          </div>
+          {[[director], team].map((group, index) => (
+            <div class:list={['row', index === 0 ? 'justify-content-center' : 'mb-minus-30']}>
+              {group.map(({ name, role, image, socials }) => (
+                <div class="col-md-6 col-lg-4">
+                  <article class="our-team__item" tabindex="0" aria-label={`${name}, ${role}`}>
+                    <div class="our-team__item-media"><img src={`${assets}${image}`} alt="" loading="lazy" /></div>
+                    <div class="our-team__item__text">
+                      <h6 class="rr-team-title rr-rp-Title">{name}</h6>
+                      <span class="rr-el-re-desc rr-el-designation">{role}</span>
+                    </div>
+                    <div class="our-team__item__socail" role="group" aria-label={`Media sosial ${name}`}>
+                      {teamSocialPlatforms.map(({ key, name: platform, icon }) => {
+                        const href = socials?.[key];
+                        return href ? (
+                          <a href={href} aria-label={`${platform} ${name}`}>
+                            {icon ? <i class={`fa-brands ${icon}`} aria-hidden="true"></i> : <MedhIcon name="x" size={15} />}
+                          </a>
+                        ) : (
+                          <span class="medh-social-placeholder" role="img" aria-label={`Profil ${platform} belum tersedia`}>
+                            {icon ? <i class={`fa-brands ${icon}`} aria-hidden="true"></i> : <MedhIcon name="x" size={15} />}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="kontak" class="medh-layout landing-contact" aria-labelledby="contact-title">
+        <div class="medh-layout-element contact-info-shell medh-flex medh-box-contained medh-box medh-parent">
+          <div class="medh-box-inner">
+            <div class="medh-layout-element contact-card-grid medh-box-full medh-flex medh-box medh-child">
+              {cards.map(({ title, icon, href, text }) => (
+                <div class="medh-layout-element contact-card medh-box-full medh-flex medh-box medh-child">
+                  <div class="medh-layout-element contact-card-heading medh-layout-position-top medh-layout-widget medh-layout-widget-image-box">
+                    <div class="medh-layout-widget-container">
+                      <div class="medh-layout-image-box-wrapper">
+                        <figure class="medh-layout-image-box-img contact-card-icon">
+                          <img width="62" height="52" src={`/assets/medh/icons/${icon}`} alt="" loading="lazy" />
+                        </figure>
+                        <div class="medh-layout-image-box-content"><h3 class="medh-layout-image-box-title">{title}</h3></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="medh-layout-element contact-card-links medh-layout-align-center medh-layout-widget medh-layout-widget-icon-list medh-layout-icon-list--layout-traditional medh-layout-list-item-link-full_width">
+                    <div class="medh-layout-widget-container">
+                      <ul class="medh-layout-icon-list-items">
+                        <li class="medh-layout-icon-list-item"><a href={href}><span class="medh-layout-icon-list-text">{text}</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="medh-layout-element contact-details-shell medh-flex medh-box-contained medh-box medh-parent">
+          <div class="medh-box-inner">
+            <div class="medh-layout-element contact-form-column medh-box-full medh-flex medh-box medh-child">
+              <div class="medh-layout-element contact-form-widget medh-layout-widget medh-layout-widget-contact-form">
+                <div class="medh-layout-widget-container">
+                  <div class="contact__from rr-el-section">
+                    <h2 id="contact-title" class="mb-10 rr-el-title">Hubungi Kami</h2>
+                    <p class="rr-el-desc">Tim kami siap berdiskusi mengenai kebutuhan proyek Anda.</p>
+                    <form id="project-enquiry" action={whatsapp} data-medh-enquiry hidden>
+                      <div class="row">
+                        <div class="col-xl-6"><div class="contact__form-input"><input type="text" name="nama" aria-label="Nama" placeholder="Nama" autocomplete="name" required maxlength="100" /></div></div>
+                        <div class="col-xl-6"><div class="contact__form-input"><input type="email" name="email" aria-label="Email" placeholder="Email" autocomplete="email" maxlength="150" /></div></div>
+                        <div class="col-xl-6"><div class="contact__form-input"><input type="tel" name="telepon" aria-label="Nomor telepon" placeholder="Nomor telepon" autocomplete="tel" maxlength="30" /></div></div>
+                        <div class="col-xl-6"><div class="contact__form-input"><input type="text" name="topik" aria-label="Topik" placeholder="Topik" required maxlength="120" /></div></div>
+                        <div class="col-sm-12"><div class="contact__form-input"><textarea name="pesan" aria-label="Pesan Anda" placeholder="Pesan Anda" maxlength="1500" required></textarea></div></div>
+                        <div class="col-12">
+                          <button class="rr-btn" type="submit">
+                            <span class="btn-wrap">
+                              <span class="text-one">Lanjut ke WhatsApp <MedhIcon name="arrow" size={14} /></span>
+                              <span class="text-two" aria-hidden="true">Lanjut ke WhatsApp <MedhIcon name="arrow" size={14} /></span>
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                    <noscript><p><a href={whatsapp}>Hubungi tim melalui WhatsApp</a></p></noscript>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="medh-layout-element contact-map-column medh-box-full medh-flex medh-box medh-child">
+              <div class="medh-layout-element contact-map-widget medh-layout-widget medh-layout-widget-google_maps">
+                <div class="medh-layout-widget-container">
+                  <div class="medh-layout-custom-embed">
+                    <iframe src={mapEmbed} title="Peta kantor MedhArchitecture di Bojonegoro" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <script is:inline src="/assets/medh/contact.js" defer></script>
+    </main>
+
+    <footer>
+      <section class="footer-5__area-common footer-5-bg overflow-hidden">
+        <div class="footer-5__main-wrapper footer-5__bottom-border">
+          <div class="container">
+            <div class="row mb-minus-50">
+              <div class="col-sm-6 col-lg-3 col-12">
+                <div class="footer-5__widget footer-5__widget-item-1">
+                  <div class="footer-2__widget footer-2__widget-item-1">
+                    <div class="footer-2__logo mb-15">
+                      <a href="#home"><img src={`${assets}logo.png`} width="640" height="133" alt="MedhArchitecture" loading="lazy" /></a>
+                    </div>
+                    <div class="footer-2__content mb-30 mb-xs-35"><p class="mb-0">CV Medha Architecture Indonesia<br />Construction, Architecture &amp; Design</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3 col-12">
+                <div class="footer-5__widget footer-5__widget-item-2 widget_nav_menu">
+                  <div class="footer-5__widget-title"><h6>Perusahaan</h6></div>
+                  <ul class="menu">{navigation.map(({ title, href }) => <li class="menu-item"><a href={href}>{title}</a></li>)}</ul>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3 col-12">
+                <div class="footer-5__widget footer-5__widget-item-3 widget_nav_menu">
+                  <div class="footer-5__widget-title"><h6>Layanan</h6></div>
+                  <ul class="menu">{services.slice(0, 4).map(({ title }) => <li class="menu-item"><a href="#layanan">{title}</a></li>)}</ul>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3 col-12">
+                <div class="footer-5__widget footer-5__widget-item-4">
+                  <div class="footer-5__widget-title"><h6>Kontak</h6></div>
+                  <div class="footer__contact">
+                    <ul>{footerContacts.map(({ label, text, href, icon }) => (
+                      <li>
+                        <span class="icon"><img src={`${theme}imgs/icon/${icon}`} alt="" loading="lazy" /></span>
+                        <span class="text"><span>{label}</span><a href={href}>{text}</a></span>
+                      </li>
+                    ))}</ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-5__bottom">
+          <div class="container">
+            <div class="footer-5__bottom-wrapper">
+              <div class="footer-5__copyright text-lg-start text-center"><p class="mb-0">© {new Date().getFullYear()} CV Medha Architecture Indonesia</p></div>
+              <div class="footer-5__copyright-menu last_no_bullet"><ul><li><a href="#home">Kembali ke atas</a></li></ul></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </footer>
+
+    <script is:inline src={`${theme}js/swiper.min.js`}></script>
+    <script is:inline>
+      new Swiper('.recent-project__active', {
+        loop: true,
+        slidesPerView: 1,
+        spaceBetween: 30,
+        centeredSlides: true,
+        initialSlide: 5,
+        navigation: {
+          prevEl: '.recent-project__slider__arrow-prev',
+          nextEl: '.recent-project__slider__arrow-next',
+        },
+        autoplay: matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { delay: 3000 },
+        breakpoints: {
+          768: { slidesPerView: 2 },
+          1200: { slidesPerView: 3 },
+        },
+      });
+    </script>
+  </body>
+</html>
